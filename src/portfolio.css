@@ -25,3 +25,23 @@
 .project-actions .button {
   padding: 10px 14px;
 }
+
+.demo-login {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.demo-login summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+}
+.demo-login dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.demo-login dd {
+  margin: 0;
+}

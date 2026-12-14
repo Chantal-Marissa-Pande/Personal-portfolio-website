@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { ArrowUpRight, ArrowRight, Download, Github, Linkedin, Mail, MapPin, Phone, Code2, Lightbulb, Target, Users, BookOpen, Sparkles, Database, GitBranch, Braces, Layers, Globe, Search, PenTool, Rocket, ChartNoAxesCombined, BriefcaseBusiness, GraduationCap, Menu, X, ShieldCheck, Sprout, MessageCircle } from 'lucide-react';
 import './portfolio.css';
 const github = 'https://github.com/Chantal-Marissa-Pande';
+const smartEntryDemoUrl = 'https://smartentry-web.onrender.com/';
 const projects = [
-{ name:'SmartEntry', category:'VISITOR & SECURITY MANAGEMENT', description:'Making organizational access simpler with visitor tracking, incident reporting, analytics, and secure role-based workflows.', stack:['Django REST','JavaScript','PostgreSQL'], repo:'SmartEntry', demoUrl:import.meta.env.VITE_SMARTENTRY_DEMO_URL?.trim(), icon:ShieldCheck, color:'peach' },
+{ name:'SmartEntry', category:'VISITOR & SECURITY MANAGEMENT', description:'Making organizational access simpler with visitor tracking, incident reporting, analytics, and secure role-based workflows.', stack:['Django REST','JavaScript','PostgreSQL'], repo:'SmartEntry', demoUrl:import.meta.env.VITE_SMARTENTRY_DEMO_URL?.trim() || smartEntryDemoUrl, icon:ShieldCheck, color:'peach' },
 { name:'Otaku254', category:'AI-POWERED COMMUNITY', description:'A home for pop culture. Community content, personalized profiles, and conversational discovery with an integrated AI chatbot.', stack:['React','TypeScript','Firebase'], repo:'otaku254', demoUrl:import.meta.env.VITE_OTAKU254_DEMO_URL?.trim(), icon:Sparkles, color:'lilac' },
 { name:'Ex-change', category:'SKILL EXCHANGE PLATFORM', description:'Connecting people through what they know. Skill listings, secure real-time messaging, and recommendations across 20+ API endpoints.', stack:['React','Node.js','PostgreSQL'], repo:'Ex-change', demoUrl:import.meta.env.VITE_EX_CHANGE_DEMO_URL?.trim(), icon:MessageCircle, color:'blue' },
 { name:'E-shamba', category:'AGRICULTURAL MARKETPLACE', description:'Connecting Kenyan farmers with vendors and markets through produce listings, ordering, and dashboards for every role.', stack:['React','Django REST','PostgreSQL'], repo:'eshamba', demoUrl:import.meta.env.VITE_ESHAMBA_DEMO_URL?.trim(), icon:Sprout, color:'green' }
@@ -50,6 +51,15 @@ return <><a className="skip-link" href="#main">Skip to content</a><header classN
             View source <Github size={16}/>
           </a>
         </div>
+        {project.repo === 'SmartEntry' && project.demoUrl === smartEntryDemoUrl && (
+          <details className="demo-login">
+            <summary>Demo login</summary>
+            <dl>
+              <dt>Email</dt><dd>reception@acme-holdings.example.com</dd>
+              <dt>Password</dt><dd>SmartEntry123!</dd>
+            </dl>
+          </details>
+        )}
       </div>
     </article>
   ))}
