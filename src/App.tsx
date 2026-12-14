@@ -3,9 +3,14 @@ import { ArrowUpRight, ArrowRight, Download, Github, Linkedin, Mail, MapPin, Pho
 import './portfolio.css';
 const github = 'https://github.com/Chantal-Marissa-Pande';
 const smartEntryDemoUrl = 'https://smartentry-web.onrender.com/';
+const otakuDemoUrl = 'https://otaku254.vercel.app/';
+const demoLogins = new Map([
+  [smartEntryDemoUrl, { email: 'reception@acme-holdings.example.com', password: 'SmartEntry123!' }],
+  [otakuDemoUrl, { email: 'otaku254-demo@example.com', password: 'P@ssword123' }],
+]);
 const projects = [
 { name:'SmartEntry', category:'VISITOR & SECURITY MANAGEMENT', description:'Making organizational access simpler with visitor tracking, incident reporting, analytics, and secure role-based workflows.', stack:['Django REST','JavaScript','PostgreSQL'], repo:'SmartEntry', demoUrl:import.meta.env.VITE_SMARTENTRY_DEMO_URL?.trim() || smartEntryDemoUrl, icon:ShieldCheck, color:'peach' },
-{ name:'Otaku254', category:'AI-POWERED COMMUNITY', description:'A home for pop culture. Community content, personalized profiles, and conversational discovery with an integrated AI chatbot.', stack:['React','TypeScript','Firebase'], repo:'otaku254', demoUrl:import.meta.env.VITE_OTAKU254_DEMO_URL?.trim() || 'https://otaku254.vercel.app/', icon:Sparkles, color:'lilac' },
+{ name:'Otaku254', category:'AI-POWERED COMMUNITY', description:'A home for pop culture. Community content, personalized profiles, and conversational discovery with an integrated AI chatbot.', stack:['React','TypeScript','Firebase'], repo:'otaku254', demoUrl:import.meta.env.VITE_OTAKU254_DEMO_URL?.trim() || otakuDemoUrl, icon:Sparkles, color:'lilac' },
 { name:'Ex-change', category:'SKILL EXCHANGE PLATFORM', description:'Connecting people through what they know. Skill listings, secure real-time messaging, and recommendations across 20+ API endpoints.', stack:['React','Node.js','PostgreSQL'], repo:'Ex-change', demoUrl:import.meta.env.VITE_EX_CHANGE_DEMO_URL?.trim(), icon:MessageCircle, color:'blue' },
 { name:'E-shamba', category:'AGRICULTURAL MARKETPLACE', description:'Connecting Kenyan farmers with vendors and markets through produce listings, ordering, and dashboards for every role.', stack:['React','Django REST','PostgreSQL'], repo:'eshamba', demoUrl:import.meta.env.VITE_ESHAMBA_DEMO_URL?.trim(), icon:Sprout, color:'green' }
 ];
@@ -27,42 +32,45 @@ return <><a className="skip-link" href="#main">Skip to content</a><header classN
 <section className="about wrap" id="about"><div className="about-note"><span className="eyebrow">THE PERSON BEHIND THE CODE</span><div className="note-symbol">&lt;/&gt;<span>✳</span></div><p>Curious mind.<br/>Builder at heart.</p><span className="handwritten">Always learning, always making.</span></div><div><Heading label="A LITTLE ABOUT ME" title="Technology with a human touch"/><p className="body-copy">I'm a Software Engineering graduate from USIU–Africa, passionate about building software that makes everyday life a little easier. My work brings together full-stack development, thoughtful UI/UX, and a curiosity for what AI can make possible.</p><p className="body-copy">From financial products to community platforms, I enjoy understanding the problem, collaborating with people, and turning complex requirements into clear, useful experiences.</p><div className="traits">{traits.map(([Icon,label])=><span key={label}><Icon size={21}/>{label}</span>)}</div></div></section>
 <section className="skills-section wrap" id="skills"><Heading label="MY TOOLKIT" title="Skills & technologies"/><div className="skills-grid">{skills.map(([Icon,name])=><div className="skill" key={name}><Icon size={29} strokeWidth={1.5}/><span>{name}</span></div>)}</div><details className="more-skills"><summary>Beyond the stack <span>UI/UX, cloud, mobile & more <span aria-hidden="true">+</span></span></summary><p>Figma · Docker · Postman · Firebase Firestore · MySQL · Flask · Express.js · Kotlin · Android Studio · Capacitor · AWS · Microsoft Azure · Google Cloud · Pandas · NumPy · Agile · Testing & debugging · Requirements gathering · Usability testing · Prompt engineering</p></details></section>
 <section className="work wrap" id="projects"><div className="heading-row"><Heading label="IDEAS INTO REALITY" title="Selected work"/><a className="text-link" href={github} target="_blank" rel="noreferrer">Explore GitHub <ArrowUpRight size={18}/></a></div><div className="project-grid">
-  {projects.map((project, index) => (
-    <article className="project-card" key={project.name}>
-      <div className={`project-visual ${project.color}`}>
-        <span className="project-number">0{index + 1} /</span>
-        <div className="project-emblem">
-          <project.icon size={42} strokeWidth={1.3}/>
-          <strong>{project.name}</strong>
-          <span>{project.category}</span>
+  {projects.map((project, index) => {
+    const demoLogin = project.demoUrl ? demoLogins.get(project.demoUrl) : undefined;
+    return (
+      <article className="project-card" key={project.name}>
+        <div className={`project-visual ${project.color}`}>
+          <span className="project-number">0{index + 1} /</span>
+          <div className="project-emblem">
+            <project.icon size={42} strokeWidth={1.3}/>
+            <strong>{project.name}</strong>
+            <span>{project.category}</span>
+          </div>
         </div>
-      </div>
-      <div className="project-content">
-        <h3>{project.name}</h3>
-        <p>{project.description}</p>
-        <div className="stack">{project.stack.map(skill => <span key={skill}>{skill}</span>)}</div>
-        <div className="project-actions">
-          {project.demoUrl && (
-            <a className="button primary" href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`Try demo for ${project.name}`}>
-              Try demo <ArrowUpRight size={16}/>
+        <div className="project-content">
+          <h3>{project.name}</h3>
+          <p>{project.description}</p>
+          <div className="stack">{project.stack.map(skill => <span key={skill}>{skill}</span>)}</div>
+          <div className="project-actions">
+            {project.demoUrl && (
+              <a className="button primary" href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`Try demo for ${project.name}`}>
+                Try demo <ArrowUpRight size={16}/>
+              </a>
+            )}
+            <a className="button secondary" href={`${github}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View source for ${project.name}`}>
+              View source <Github size={16}/>
             </a>
+          </div>
+          {demoLogin && (
+            <details className="demo-login">
+              <summary>Demo login</summary>
+              <dl>
+                <dt>Email</dt><dd>{demoLogin.email}</dd>
+                <dt>Password</dt><dd>{demoLogin.password}</dd>
+              </dl>
+            </details>
           )}
-          <a className="button secondary" href={`${github}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View source for ${project.name}`}>
-            View source <Github size={16}/>
-          </a>
         </div>
-        {project.repo === 'SmartEntry' && project.demoUrl === smartEntryDemoUrl && (
-          <details className="demo-login">
-            <summary>Demo login</summary>
-            <dl>
-              <dt>Email</dt><dd>reception@acme-holdings.example.com</dd>
-              <dt>Password</dt><dd>SmartEntry123!</dd>
-            </dl>
-          </details>
-        )}
-      </div>
-    </article>
-  ))}
+      </article>
+    );
+  })}
 </div></section>
 <section className="experience wrap" id="experience"><Heading label="LEARNING THROUGH DOING" title="My journey so far"/><div className="experience-grid">{experience.map(job=><article className="job" key={job.company}><span className="job-icon"><BriefcaseBusiness size={23} strokeWidth={1.5}/></span><span className="job-date">{job.date}</span><h3>{job.role}</h3><p className="company">{job.company}</p><p>{job.copy}</p></article>)}</div><div className="education"><GraduationCap size={27}/><div><h3>BSc. Software Engineering</h3><p>United States International University – Africa</p></div><span>2022 — 2026</span></div></section>
 <section className="process wrap"><Heading label="FROM FIRST QUESTION TO FINAL DETAIL" title="How I approach a project"/><div className="process-grid">{process.map(([Icon,title,description],i)=><div className="process-step" key={title}><div className="process-icon"><Icon size={28} strokeWidth={1.5}/></div><span className="step-number">0{i+1}</span><h3>{title}</h3><p>{description}</p></div>)}</div></section></main>
